@@ -5,9 +5,20 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
-app.use(cors());
+
+// 1. Dynamic Port: Render assigns a port via process.env.PORT
+const PORT = process.env.PORT || 5000;
+
+// 2. Middleware
+app.use(cors()); // For development, this allows all origins. For production, you can restrict it.
 app.use(express.json());
 
+// 3. Health Check Route: This fixes the 404 error when visiting the base URL
+app.get("/", (req, res) => {
+  res.send("Server is running smoothly!");
+});
+
+// 4. Nodemailer Configuration
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
@@ -16,13 +27,23 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+// Verify the connection on startup
 transporter.verify((error) => {
-  if (error) console.log("Gmail Connection Error:", error);
-  else console.log("Gmail is ready to send!");
+  if (error) {
+    console.log("Gmail Connection Error:", error);
+  } else {
+    console.log("Gmail is ready to send!");
+  }
 });
 
+// 5. The Contact Route
 app.post("/send", (req, res) => {
   const { name, email, message } = req.body;
+
+  // Basic validation to prevent empty emails
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: "Missing required fields" });
+  }
 
   const mailOptions = {
     from: process.env.EMAIL_USER,
@@ -33,9 +54,18 @@ app.post("/send", (req, res) => {
   };
 
   transporter.sendMail(mailOptions, (error, info) => {
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) {
+      console.error("Mail Send Error:", error);
+      return res
+        .status(500)
+        .json({ error: "Failed to send email. Check server logs." });
+    }
+    console.log("Email sent: " + info.response);
     res.status(200).json({ message: "Success" });
   });
 });
 
-app.listen(5000, () => console.log("Server running on port 5000"));
+// 6. Start the Server
+app.listen(PORT, () => {
+  console.log(`Server is live on port ${PORT}`);
+});
