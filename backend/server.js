@@ -20,11 +20,16 @@ app.get("/", (req, res) => {
 
 // 4. Nodemailer Configuration
 const transporter = nodemailer.createTransport({
-  service: "gmail",
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true, // Use SSL/TLS
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,
   },
+  // Add a longer timeout for cloud environments
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
 });
 
 // Verify the connection on startup
