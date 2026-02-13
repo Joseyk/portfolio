@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0c0b0b;
+
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+section {
+  height: 100%;
+  width: 100%;
+  scroll-margin-top: 15rem;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 10% 5%;
+  animation: pageEnter 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  html {
+    scroll-snap-type: none !important; /* Disable snapping so JS can scroll */
+  }
+  body {
+    overflow-y: auto;
+    height: auto;
+  }
+
+  .app-container {
+    height: auto;
+    overflow: visible;
+  }
+
+  .main.mobile-scroll {
+    display: block;
+    padding: 0 2rem;
+    width: 100%;
+    animation: none;
+    pointer-events: auto !important;
+  }
+
+  section {
+    min-height: 100vh;
+    height: auto !important;
+
+    scroll-margin-top: 80px;
+    margin: 0 auto;
+  }
+
+  .contact-btn {
+    display: none !important;
+  }
+  .main {
+    height: auto !important;
+    display: block !important;
+    padding-top: 80px;
+  }
+}

@@ -1,0 +1,42 @@
+#hero {
+  display: flex;
+  align-items: center;
+  padding: 0 0 10% 0;
+  width: 85%;
+  margin-top: 5rem;
+}
+
+.hero-title {
+  font-size: 4.4rem;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.03rem;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  color: #dceefc;
+}
+
+.dim-text {
+  color: #636363;
+}
+
+.accent-text {
+  color: #fff;
+}
+
+.hero-description {
+  color: #888;
+  font-size: 1.4rem;
+  max-width: 60rem;
+  line-height: 1.5;
+}
+.hero-bg-vector {
+  position: absolute;
+  top: 50%;
+  right: -5%; /* Pulls it slightly off the 85% container */
+  transform: translateY(-50%);
+  width: 500px;
+  height: 500px;
+  z-index: -1;
+  pointer-events: none;
+}

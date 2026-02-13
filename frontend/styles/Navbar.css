@@ -1,0 +1,30 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4rem 6.5rem 0 0;
+  width: 100%;
+}
+
+.logo {
+  width: 13rem;
+  height: auto;
+}
+
+.contact-btn {
+  background: transparent;
+  color: #fff;
+  border: 0.05rem solid #fff;
+  padding: 0.8rem 1.5rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 0.4rem;
+  font-size: 1.4rem;
+}
+
+.contact-btn:hover {
+  background: #fff;
+  color: #000;
+}

@@ -1,0 +1,149 @@
+/* --- Desktop: Hide Mobile Nav --- */
+.menu-toggle,
+.mobile-sidebar,
+.mobile-overlay {
+  display: none;
+}
+
+/* --- Tablet & Mobile --- */
+@media (max-width: 1024px) {
+  html {
+    font-size: 50.5%;
+    scroll-behavior: smooth;
+  }
+  .side-nav {
+    display: none !important;
+  }
+
+  /* Vertical Alignment for Logo and Icons */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: rgba(12, 11, 11, 0.9);
+    height: 7rem; /* Explicit height to align items */
+    display: flex;
+    align-items: center;
+    width: 100vw;
+    z-index: 5000;
+    padding-left: 4rem; /* Padding for logo */
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 1rem;
+    right: 0;
+    height: 7rem; /* Matches Navbar height for centering */
+    padding-right: 4rem; /* Padding for menu button */
+    font-size: 3.5rem;
+    color: #93c0f5;
+    background: none;
+    border: none;
+    z-index: 5500;
+    cursor: pointer;
+  }
+
+  /* The Close Button (X) - Also perfectly centered */
+  .close-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 7rem; /* Matches Navbar height */
+    padding-right: 4rem;
+    display: flex;
+    align-items: center;
+    font-size: 3.5rem;
+    color: #93c0f5;
+    background: none;
+    border: none;
+    z-index: 8001;
+    cursor: pointer;
+  }
+
+  .mobile-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 7000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .mobile-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    height: 100vh;
+    background: #0c0b0b;
+    z-index: 8000;
+    transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+  }
+
+  .mobile-sidebar.open {
+    right: 0;
+  }
+
+  /* YOUR ORIGINAL STYLES REMAINING BELOW */
+  .mobile-nav-item {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+    text-decoration: none;
+    color: #ffffff;
+    display: flex;
+    gap: 20px;
+  }
+
+  .mobile-nav-item.active {
+    color: #93c0f5;
+  }
+
+  .section-title,
+  .contact-desc,
+  .hero-subtitle {
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .main {
+    padding: 0 5%;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo {
+    width: 10rem;
+    height: auto;
+  }
+}
