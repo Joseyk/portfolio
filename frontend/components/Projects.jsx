@@ -6,13 +6,13 @@ export default function Projects() {
     {
       id: 1,
       title: "Modern E-Commerce",
-      tech: "React · Stripe",
+      tech: "React",
       image: "project1.jpg",
     },
     {
       id: 2,
-      title: "AI Dashboard",
-      tech: "Next.js · Tailwind",
+      title: "Claims Tracker",
+      tech: "React.js · Node.js",
       image: "project2.jpg",
     },
     {
