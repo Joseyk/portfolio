@@ -6,17 +6,17 @@ import {
   useLocation,
 } from "react-router-dom";
 import "./index.css";
-import "../styles/Navbar.css";
-import "../styles/Hero.css";
-import "../styles/VerticalNav.css";
-import "../styles/MobileNav.css";
-import Navbar from "../components/Navbar";
-import Hero from "../components/Hero";
-import VerticalNav from "../components/VerticalNav";
-import Skills from "../components/Skills";
-import Projects from "../components/Projects";
-import Contact from "../components/Contact";
-import MobileNav from "../components/MobileNav";
+import "./styles/Navbar.css";
+import "./styles/Hero.css";
+import "./styles/VerticalNav.css";
+import "./styles/MobileNav.css";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import VerticalNav from "./components/VerticalNav";
+import Skills from "./components/Skills";
+import Projects from "./components/Projects";
+import Contact from "./components/Contact";
+import MobileNav from "./components/MobileNav";
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -42,7 +42,6 @@ function AnimatedRoutes() {
     );
   }
 
-  // ON DESKTOP: Keep your original Routing logic
   return (
     <main className="main" key={location.pathname}>
       <Routes location={location}>

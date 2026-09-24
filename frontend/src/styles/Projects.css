@@ -19,11 +19,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
   gap: 4rem;
-  width: 100%;
+  width: 90%;
 }
 
 .project-card {
   position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background: #111;
   border: 1px solid #222;
   border-radius: 1rem;
@@ -42,13 +45,11 @@
 .project-image-placeholder {
   width: 100%;
   height: 25rem;
-  background: #1a1a1a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #444;
-  font-size: 1.2rem;
-  text-transform: uppercase;
+  object-fit: cover;
+  object-position: top;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  display: block;
 }
 
 .project-info {
@@ -66,4 +67,21 @@
   color: #636363;
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+.desc {
+  font-size: 1.1rem !important;
+  color: #8b8a8a !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.view-project {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  color: #fff;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  transition: gap 0.3s ease;
 }

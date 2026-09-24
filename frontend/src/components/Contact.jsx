@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "../styles/Contact.css";
 
-// Definining SVGs as constants to keep the return statement clean
 const Icons = {
   Envelope: () => (
     <svg
@@ -155,7 +154,7 @@ export default function Contact() {
             </a>
             <a
               href="/Yoseph_Kiros_CV.pdf"
-              download
+              download="Yoseph_Kiros_CV.pdf"
               className="cv-download-icon"
               aria-label="Download CV"
             >
@@ -204,7 +203,7 @@ export default function Contact() {
         </div>
       </div>
       <footer className="footer-note">
-        <p>© 2026 Yoseph. Built with React & Passion.</p>
+        <p>Copyright © 2026 Yoseph.</p>
       </footer>
     </div>
   );

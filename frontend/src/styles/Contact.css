@@ -31,7 +31,7 @@
 .contact-desc {
   font-size: 1.6rem;
   line-height: 1.6;
-  color: #636363;
+  color: #858383;
   opacity: 0.8;
   max-width: 40rem;
 }
@@ -68,7 +68,7 @@
 .form-group textarea {
   background: transparent;
   border: none;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid #505050;
   padding: 1.2rem 0;
   color: #fff;
   font-family: inherit;
@@ -106,19 +106,17 @@
   color: #000;
 }
 
-/* Decreased margin and padding as requested */
 .footer-note {
-  margin-top: 5rem; /* Reduced from 10rem */
-  padding-top: 3rem; /* Reduced from 5rem */
+  margin-top: 5rem;
+  padding-top: 3rem;
   border-top: 1px solid #222;
   width: 100%;
-  color: #646769;
+  color: #73777a;
   font-size: 1.2rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 
-/* Mobile Responsiveness */
 @media (max-width: 1100px) {
   .contact-main-layout {
     grid-template-columns: 1fr;
