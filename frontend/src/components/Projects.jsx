@@ -5,6 +5,14 @@ export default function Projects() {
   const projectList = [
     {
       id: 1,
+      title: "SRS | Smart Reporting System",
+      tech: "React.js · Node.js · postgresql",
+      desc: "Real-time networking app with authentication and live updates.",
+      image: "Project-3.png",
+      link: "https://portfolio-frontend-mxqp.onrender.com",
+    },
+    {
+      id: 2,
       title: "Inventory Management",
       tech: "React",
       desc: "A full-stack inventory management system for managing inventory cross branches and departments.",
@@ -12,20 +20,12 @@ export default function Projects() {
       link: "https://inventory-management-1-ss7i.onrender.com",
     },
     {
-      id: 2,
+      id: 3,
       title: "Claims Tracker",
       tech: "React.js · Node.js",
       desc: "A full-stack system for managing insurance claims across departments.",
       image: "/public/project-2.png",
       link: "https://claims-tracker.onrender.com",
-    },
-    {
-      id: 3,
-      title: "SRS | Smart Reporting System",
-      tech: "React.js · Node.js · postgresql",
-      desc: "Real-time networking app with authentication and live updates.",
-      image: "Project-3.png",
-      link: "https://portfolio-frontend-mxqp.onrender.com",
     },
   ];
 
