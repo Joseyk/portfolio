@@ -1,11 +1,10 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import Arrow from "../components/ui/Arrow";
 import AnimatedTitleLine from "../components/ui/AnimatedTitleLine";
 
 export default function HomePage() {
   return <>
-<section aria-label="Home" className="hero section-shell">
+<section id="home" tabIndex={-1} aria-label="Home" className="hero section-shell">
   <div className="hero-atmosphere" aria-hidden="true">
     <span className="ambient-orb orb-large" />
     <span className="ambient-orb orb-small" />
@@ -27,9 +26,9 @@ export default function HomePage() {
       first interaction to the logic behind it.
     </p>
     <div className="hero-actions">
-      <Link to="/projects" className="button button-primary">
+      <a href="#projects" className="button button-primary">
         Explore my work <Arrow />
-      </Link>
+      </a>
       <a href="/Yoseph_Kiros_CV.pdf" className="text-link" download>
         Download CV <span aria-hidden="true">↙</span>
       </a>
@@ -37,9 +36,9 @@ export default function HomePage() {
   </div>
   <div className="hero-bottom">
     <span>FULL-STACK THINKING. END-TO-END CRAFT.</span>
-    <Link to="/projects">
+    <a href="#projects">
       VIEW SELECTED WORK <span aria-hidden="true">→</span>
-    </Link>
+    </a>
   </div>
 </section>
 

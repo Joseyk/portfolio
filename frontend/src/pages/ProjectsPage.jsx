@@ -10,31 +10,31 @@ const projects = [
       "A full-stack reporting project connecting a React interface with a Node.js backend and PostgreSQL database.",
     screenshots: [
       {
-        src: "/screenshots/smart-reporting/daily.png",
+        src: "/screenshots/smart-reporting/daily.webp",
         label: "Daily overview",
         width: 1366,
         height: 710,
       },
       {
-        src: "/screenshots/smart-reporting/login.png",
+        src: "/screenshots/smart-reporting/login.webp",
         label: "Login screen",
         width: 1366,
         height: 633,
       },
       {
-        src: "/screenshots/smart-reporting/monthly.png",
+        src: "/screenshots/smart-reporting/monthly.webp",
         label: "Monthly overview",
         width: 1366,
         height: 761,
       },
       {
-        src: "/screenshots/smart-reporting/underwriting-statistics.png",
+        src: "/screenshots/smart-reporting/underwriting-statistics.webp",
         label: "Underwriting statistics",
         width: 1366,
         height: 772,
       },
       {
-        src: "/screenshots/smart-reporting/claims-statistics.png",
+        src: "/screenshots/smart-reporting/claims-statistics.webp",
         label: "Claims statistics",
         width: 1366,
         height: 832,
@@ -49,12 +49,42 @@ const projects = [
     description:
       "Bringing inventory across branches and departments into one place. A full-stack application built to make everyday operations easier to manage.",
     screenshots: [
-      { src: "/screenshots/inventory/login.png", label: "Login screen", width: 1366, height: 633 },
-      { src: "/screenshots/inventory/dashboard.png", label: "Dashboard", width: 1366, height: 1027 },
-      { src: "/screenshots/inventory/inventory.png", label: "Inventory", width: 1366, height: 961 },
-      { src: "/screenshots/inventory/manage-inventory.png", label: "Manage inventory", width: 1366, height: 708 },
-      { src: "/screenshots/inventory/requests.png", label: "Requests", width: 1366, height: 821 },
-      { src: "/screenshots/inventory/reports.png", label: "Reports", width: 1366, height: 889 },
+      {
+        src: "/screenshots/inventory/login.webp",
+        label: "Login screen",
+        width: 1366,
+        height: 633,
+      },
+      {
+        src: "/screenshots/inventory/dashboard.webp",
+        label: "Dashboard",
+        width: 1366,
+        height: 1027,
+      },
+      {
+        src: "/screenshots/inventory/inventory.webp",
+        label: "Inventory",
+        width: 1366,
+        height: 961,
+      },
+      {
+        src: "/screenshots/inventory/manage-inventory.webp",
+        label: "Manage inventory",
+        width: 1366,
+        height: 708,
+      },
+      {
+        src: "/screenshots/inventory/requests.webp",
+        label: "Requests",
+        width: 1366,
+        height: 821,
+      },
+      {
+        src: "/screenshots/inventory/reports.webp",
+        label: "Reports",
+        width: 1366,
+        height: 889,
+      },
     ],
     tags: ["React", "Full-stack"],
     href: "https://inventory-management-1-ss7i.onrender.com",
@@ -66,11 +96,42 @@ const projects = [
     description:
       "A clearer way to manage insurance claims across departments, with a focused interface for keeping work organized.",
     screenshots: [
-      { src: "/screenshots/claims/login.png", label: "Login screen", width: 1366, height: 633 },
-      { src: "/screenshots/claims/dashboard.png", label: "Dashboard", width: 1366, height: 650 },
-      { src: "/screenshots/claims/register.png", label: "Register claim", width: 1366, height: 633 },
-      { src: "/screenshots/claims/registered-claims.png", label: "Registered claims", width: 1366, height: 870 },
-      { src: "/screenshots/claims/reports.png", label: "Reports", width: 1366, height: 633 },
+      {
+        src: "/screenshots/claims/login.webp",
+        label: "Login screen",
+        width: 1366,
+        height: 633,
+      },
+      {
+        src: "/screenshots/claims/dashboard.webp",
+        label: "Dashboard",
+        width: 1366,
+        height: 777,
+      },
+      {
+        src: "/screenshots/claims/register.webp",
+        label: "Register claim",
+        width: 1366,
+        height: 694,
+      },
+      {
+        src: "/screenshots/claims/registered-claims.webp",
+        label: "Registered claims",
+        width: 1366,
+        height: 870,
+      },
+      {
+        src: "/screenshots/claims/reports.webp",
+        label: "Reports",
+        width: 1366,
+        height: 694,
+      },
+      {
+        src: "/screenshots/claims/edit-claims.webp",
+        label: "Edit Claims",
+        width: 1366,
+        height: 918,
+      },
     ],
     tags: ["React", "Node.js"],
     href: "https://claims-tracker.onrender.com",
@@ -80,15 +141,20 @@ const projects = [
 
 export default function ProjectsPage() {
   return (
-    <section aria-label="Selected work" className="work-section section-shell">
+    <section
+      id="projects"
+      tabIndex={-1}
+      aria-label="Selected work"
+      className="work-section section-shell"
+    >
       <div className="section-heading">
         <div>
           <p className="eyebrow">01 / SELECTED WORK</p>
-          <h1 className="page-title">
+          <h2 className="page-title">
             Real problems.
             <br />
             <span className="muted">Considered solutions.</span>
-          </h1>
+          </h2>
         </div>
         <p>
           A selection of web applications I’ve built, connecting thoughtful

@@ -1,45 +1,64 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
 import Arrow from './components/ui/Arrow';
 import HomePage from './pages/HomePage';
 import ProjectsPage from './pages/ProjectsPage';
 import SkillsPage from './pages/SkillsPage';
 import ContactPage from './pages/ContactPage';
-import useRouteScroll from './hooks/useRouteScroll';
 import './index.css';
 
 const navigation = [
-  { path: '/', label: 'Home' },
-  { path: '/projects', label: 'Work' },
-  { path: '/skills', label: 'Skills' },
-  { path: '/contact', label: 'Contact' },
+  { id: 'home', label: 'Home' },
+  { id: 'projects', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
 ];
-const legacyPaths = { '#home': '/', '#projects': '/projects', '#skills': '/skills', '#contact': '/contact' };
-const routePaths = navigation.map(page => page.path);
 
-function PortfolioLayout() {
-  const { pathname, state } = useLocation();
+export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const menuButton = useRef(null);
   const main = useRef(null);
-  const previousPath = useRef(null);
-  const activeIndex = navigation.findIndex(page => page.path === pathname);
-  const nextPage = navigation[(activeIndex + 1) % navigation.length];
-  const isLastPage = activeIndex === navigation.length - 1;
-  const leavingDirection = useRouteScroll(routePaths, !menuOpen);
-
-  useLayoutEffect(() => {
-    window.scrollTo({ top: state?.scrollTo === 'bottom' ? document.documentElement.scrollHeight : 0, left: 0, behavior: 'instant' });
-    const label = navigation.find(page => page.path === pathname)?.label || 'Page not found';
-    document.title = `${label} | Yoseph Kiros — Web & Mobile Developer`;
-    if (previousPath.current !== null && previousPath.current !== pathname) {
-      main.current?.focus({ preventScroll: true });
-    }
-    previousPath.current = pathname;
-  }, [pathname, state]);
+  const nextSection = navigation[(activeIndex + 1) % navigation.length];
+  const isLastSection = activeIndex === navigation.length - 1;
 
   useEffect(() => {
-    setMenuOpen(false);
+    // Keep previously shared page URLs working as section links.
+    const oldSection = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const sectionId = navigation.some(section => section.id === oldSection)
+      ? oldSection : window.location.hash.slice(1);
+    if (navigation.some(section => section.id === oldSection)) {
+      window.history.replaceState(null, '', `/${window.location.search}#${oldSection}`);
+    }
+    document.title = 'Yoseph Kiros | Web & Mobile Developer';
+    const initialScroll = requestAnimationFrame(() => {
+      if (sectionId) document.getElementById(sectionId)?.scrollIntoView({ behavior: 'instant' });
+    });
+    let frame = 0;
+    function updateActiveSection() {
+      frame = 0;
+      const probe = window.innerHeight * .35;
+      let index = 0;
+      navigation.forEach((section, sectionIndex) => {
+        if (document.getElementById(section.id).getBoundingClientRect().top <= probe) index = sectionIndex;
+      });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) index = navigation.length - 1;
+      setActiveIndex(index);
+    }
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateActiveSection);
+    }
+    scheduleUpdate();
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    return () => {
+      cancelAnimationFrame(initialScroll);
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
+  }, []);
+
+  useEffect(() => {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const targets = main.current.querySelectorAll('.section-heading, .project, .skill-columns article, .contact-copy, .contact-form');
     const observer = new IntersectionObserver(entries => {
@@ -49,16 +68,12 @@ function PortfolioLayout() {
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: .08, rootMargin: '0px 0px -24px 0px' });
     function configureReveals() {
       observer.disconnect();
       targets.forEach(target => {
-        if (motionPreference.matches) {
-          target.classList.remove('reveal-ready');
-        } else {
-          target.classList.add('reveal-ready');
-          observer.observe(target);
-        }
+        target.classList.toggle('reveal-ready', !motionPreference.matches);
+        if (!motionPreference.matches) observer.observe(target);
       });
     }
     configureReveals();
@@ -68,7 +83,7 @@ function PortfolioLayout() {
       motionPreference.removeEventListener('change', configureReveals);
       targets.forEach(target => target.classList.remove('reveal-ready', 'is-visible'));
     };
-  }, [pathname]);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -91,7 +106,7 @@ function PortfolioLayout() {
   return <div className="portfolio-app">
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header">
-      <Link className="wordmark" to="/" aria-label="Yoseph Kiros home">yk<span>.</span></Link>
+      <a className="wordmark" href="#home" aria-label="Yoseph Kiros home">yk<span>.</span></a>
       <a className="header-contact" href="mailto:yosephkiros@outlook.com">Let’s talk <Arrow diagonal /></a>
       <button ref={menuButton} className="menu-toggle" aria-expanded={menuOpen} aria-controls="section-navigation" onClick={() => setMenuOpen(!menuOpen)}>
         {menuOpen ? 'Close' : 'Menu'} <span aria-hidden="true">{menuOpen ? '−' : '+'}</span>
@@ -99,51 +114,29 @@ function PortfolioLayout() {
     </header>
     {menuOpen && <button className="nav-backdrop" aria-label="Close navigation" onClick={() => setMenuOpen(false)} tabIndex={-1} />}
     <nav id="section-navigation" className={`vertical-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Main navigation">
-      <div className="nav-items" style={{ '--active-index': Math.max(0, activeIndex), '--marker-opacity': activeIndex < 0 ? 0 : 1 }}>
-        {navigation.map(({ path, label }, index) => <NavLink
-          key={path}
-          to={path}
-          end
+      <div className="nav-items" style={{ '--active-index': activeIndex, '--marker-opacity': 1 }}>
+        {navigation.map(({ id, label }, index) => <a
+          key={id}
+          href={`#${id}`}
           onClick={() => setMenuOpen(false)}
-          className={({ isActive }) => isActive ? 'active' : ''}
+          className={activeIndex === index ? 'active' : ''}
+          aria-current={activeIndex === index ? 'location' : undefined}
           aria-label={label}
         >
           <span className="nav-number" aria-hidden="true">0{index}</span>
           <span className="nav-label">{label}</span>
-        </NavLink>)}
+        </a>)}
       </div>
     </nav>
-    <Link className={`nav-scroll${isLastPage ? ' to-top' : ''}`} to={nextPage.path}>
-      <span>{isLastPage ? 'Back to home' : 'Next page'}</span><Arrow />
-    </Link>
-    <main id="main" className="route-main" ref={main} tabIndex={-1}>
-      <div key={pathname} className={`route-page${leavingDirection ? ' is-leaving' : ''}`} style={{ '--route-direction': leavingDirection || state?.direction || 1 }}><Outlet /></div>
+    <a className={`nav-scroll${isLastSection ? ' to-top' : ''}`} href={`#${nextSection.id}`}>
+      <span>{isLastSection ? 'Back to top' : 'Next section'}</span><Arrow />
+    </a>
+    <main id="main" className="portfolio-main" ref={main} tabIndex={-1}>
+      <HomePage />
+      <ProjectsPage />
+      <SkillsPage />
+      <ContactPage />
     </main>
-    {pathname === '/contact' && <footer className="site-footer"><span>© {new Date().getFullYear()} Yoseph Kiros</span></footer>}
+    <footer className="site-footer"><span>© {new Date().getFullYear()} Yoseph Kiros</span></footer>
   </div>;
-}
-
-function NotFoundPage() {
-  return <section className="section-shell not-found">
-    <p className="eyebrow">404 / PAGE NOT FOUND</p>
-    <h1 className="page-title">This page isn’t here.</h1>
-    <p>Head back home to explore my work, skills, and contact details.</p>
-    <Link className="button button-primary" to="/">Go home <Arrow /></Link>
-  </section>;
-}
-
-export default function App() {
-  const location = useLocation();
-  const legacyPath = legacyPaths[location.hash];
-  if (legacyPath) return <Navigate to={{ pathname: legacyPath, search: location.search }} replace />;
-  return <Routes>
-    <Route element={<PortfolioLayout />}>
-      <Route index element={<HomePage />} />
-      <Route path="projects" element={<ProjectsPage />} />
-      <Route path="skills" element={<SkillsPage />} />
-      <Route path="contact" element={<ContactPage />} />
-      <Route path="home" element={<Navigate to="/" replace />} />
-      <Route path="*" element={<NotFoundPage />} />
-    </Route>
-  </Routes>;
 }

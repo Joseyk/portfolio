@@ -4,15 +4,15 @@ import ContactForm from "../components/ContactForm";
 
 export default function ContactPage() {
   return (
-<section aria-label="Contact" className="contact-section section-shell">
+<section id="contact" tabIndex={-1} aria-label="Contact" className="contact-section section-shell">
   <p className="eyebrow">03 / WHAT’S NEXT?</p>
   <div className="contact-layout">
     <div className="contact-copy">
-      <h1 className="page-title">
+      <h2 className="page-title">
         Have an idea?
         <br />
         <span>Let’s build it.</span>
-      </h1>
+      </h2>
       <p>
         A web application, a mobile experience, or a challenge worth
         solving. I’d love to hear what you have in mind.

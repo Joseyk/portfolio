@@ -32,15 +32,15 @@ const skillGroups = [
 
 export default function SkillsPage() {
   return (
-<section aria-label="Skills" className="about-section section-shell">
+<section id="skills" tabIndex={-1} aria-label="Skills" className="about-section section-shell">
   <div className="section-heading">
     <div>
       <p className="eyebrow">02 / SKILLS & APPROACH</p>
-      <h1 className="page-title">
+      <h2 className="page-title">
         Curious by nature.
         <br />
         <span className="muted">Developer by craft.</span>
-      </h1>
+      </h2>
     </div>
     <p>
       I enjoy bridging the gap between complex backend logic and
